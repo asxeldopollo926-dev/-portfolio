@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ASXEL — Développeur Full-Stack · Web &amp; Mobile</title>
+  <meta name="description" content="Je conçois des sites, des plateformes de gestion et des applications mobiles rapides, élégantes et pensées pour le business.">
+  <meta name="theme-color" content="#050505">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="is-home">
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-brand">ASXEL <span>DEV</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#stack">Stack</a>
+      <a href="#projets">Projets</a>
+      <a href="#process">Méthode</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/229015759726?text=Bonjour%20ASXEL%2C%20j%E2%80%99ai%20vu%20ton%20portfolio%20et%20j%E2%80%99aimerais%20discuter%20d%E2%80%99un%20projet." target="_blank" rel="noopener" class="nav-links-wa"><i data-lucide="message-circle"></i> WhatsApp</a>
+    </nav>
+    <a href="#contact" class="btn btn-outline btn-sm nav-cta magnetic">Me contacter <i data-lucide="chevron-right"></i></a>
+    <button class="nav-burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+  </header>
+
+  <!-- Photo qui se déplace au scroll jusqu'au centre du header -->
+  <a href="#top" class="morph" id="morph" aria-label="Retour en haut">
+    <img src="assets/img/profile.png" alt="Dopollo Asxel">
+    <span class="morph-fx"></span>
+    <span class="morph-ring"></span>
+  </a>
+
+  <!-- Bouton WhatsApp flottant -->
+  <a href="https://wa.me/229015759726?text=Bonjour%20ASXEL%2C%20j%E2%80%99ai%20vu%20ton%20portfolio%20et%20j%E2%80%99aimerais%20discuter%20d%E2%80%99un%20projet." target="_blank" rel="noopener" class="wa-float" aria-label="Me contacter sur WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.23-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42a9.36 9.36 0 0 1 6.66 2.76 9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.42 9.42m8.02-17.44A11.27 11.27 0 0 0 12.05.75C5.8.75.7 5.84.7 12.1c0 2 .52 3.95 1.52 5.67L.6 23.25l5.61-1.47a11.33 11.33 0 0 0 5.83 1.6h.01c6.25 0 11.35-5.1 11.35-11.36 0-3.03-1.18-5.88-3.33-8.02"/></svg>
+  </a>
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <!-- zone de départ de la photo (la photo elle-même est .morph, dans le header) -->
+    <div class="hero-photo-anchor" id="photoAnchor" aria-hidden="true"></div>
+    <canvas class="dot-field" id="dotField" aria-hidden="true"></canvas>
+
+    <!-- icônes flottantes -->
+    <div class="floaters" aria-hidden="true">
+      <span class="chip" style="--x:58%;--y:22%;--d:0s"><img src="https://cdn.simpleicons.org/php/ffffff" alt=""></span>
+      <span class="chip" style="--x:84%;--y:70%;--d:-2s"><img src="https://cdn.simpleicons.org/flutter/ffffff" alt=""></span>
+      <span class="chip" style="--x:52%;--y:74%;--d:-4s"><img src="https://cdn.simpleicons.org/vuedotjs/ffffff" alt=""></span>
+      <span class="chip" style="--x:90%;--y:14%;--d:-1s"><img src="https://cdn.simpleicons.org/javascript/ffffff" alt=""></span>
+      <span class="chip sm" style="--x:66%;--y:88%;--d:-3s"><i data-lucide="code-xml"></i></span>
+      <span class="chip sm" style="--x:47%;--y:40%;--d:-5s"><i data-lucide="smartphone"></i></span>
+    </div>
+
+    <div class="hero-inner">
+      <div class="dot-logo" aria-hidden="true">
+                  <span class="" style="--r:0;--c:0"></span>
+                  <span class="on" style="--r:0;--c:1"></span>
+                  <span class="on" style="--r:0;--c:2"></span>
+                  <span class="on" style="--r:0;--c:3"></span>
+                  <span class="" style="--r:0;--c:4"></span>
+                  <span class="on" style="--r:1;--c:0"></span>
+                  <span class="" style="--r:1;--c:1"></span>
+                  <span class="" style="--r:1;--c:2"></span>
+                  <span class="" style="--r:1;--c:3"></span>
+                  <span class="on" style="--r:1;--c:4"></span>
+                  <span class="on" style="--r:2;--c:0"></span>
+                  <span class="" style="--r:2;--c:1"></span>
+                  <span class="" style="--r:2;--c:2"></span>
+                  <span class="" style="--r:2;--c:3"></span>
+                  <span class="on" style="--r:2;--c:4"></span>
+                  <span class="on" style="--r:3;--c:0"></span>
+                  <span class="on" style="--r:3;--c:1"></span>
+                  <span class="on" style="--r:3;--c:2"></span>
+                  <span class="on" style="--r:3;--c:3"></span>
+                  <span class="on" style="--r:3;--c:4"></span>
+                  <span class="on" style="--r:4;--c:0"></span>
+                  <span class="" style="--r:4;--c:1"></span>
+                  <span class="" style="--r:4;--c:2"></span>
+                  <span class="" style="--r:4;--c:3"></span>
+                  <span class="on" style="--r:4;--c:4"></span>
+                  <span class="on" style="--r:5;--c:0"></span>
+                  <span class="" style="--r:5;--c:1"></span>
+                  <span class="" style="--r:5;--c:2"></span>
+                  <span class="" style="--r:5;--c:3"></span>
+                  <span class="on" style="--r:5;--c:4"></span>
+                  <span class="on" style="--r:6;--c:0"></span>
+                  <span class="" style="--r:6;--c:1"></span>
+                  <span class="" style="--r:6;--c:2"></span>
+                  <span class="" style="--r:6;--c:3"></span>
+                  <span class="on" style="--r:6;--c:4"></span>
+                <i class="spark" style="--x:6;--y:0"></i><i class="spark" style="--x:7;--y:1"></i><i class="spark" style="--x:6.5;--y:6"></i>
+      </div>
+
+      <p class="eyebrow reveal"><span class="pulse"></span> DÉVELOPPEUR FULL-STACK · WEB &amp; MOBILE / COTONOU, BÉNIN</p>
+
+      <h1 class="hero-title">
+        <span class="scramble" data-text="JE CODE DES">JE CODE DES</span><br>
+        <span class="scramble" data-text="IDÉES QUI">IDÉES QUI</span><br>
+        <span class="scramble accent-text" data-text="PRENNENT VIE.">PRENNENT VIE.</span>
+      </h1>
+      <p class="hero-sub reveal">Je conçois des sites, des plateformes de gestion et des applications mobiles rapides, élégantes et pensées pour le business.</p>
+
+      <div class="hero-actions reveal">
+        <a href="#projets" class="btn btn-outline magnetic">Explorer mes projets <i data-lucide="chevron-right"></i></a>
+                  <a href="#contact" class="btn btn-ghost magnetic"><span class="btn-ring"><i data-lucide="play"></i></span> Lancer un projet</a>
+              </div>
+    </div>
+
+    <aside class="widgets">
+      <div class="widget glass reveal">
+        <div class="widget-head"><span>PROJETS LIVRÉS</span><i data-lucide="ellipsis"></i></div>
+        <div class="widget-num" data-count="4">00</div>
+        <div class="bars"><i style="--h:67%"></i><i style="--h:100%"></i><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:95%"></i><i style="--h:93%"></i><i style="--h:24%"></i><i style="--h:55%"></i><i style="--h:22%"></i><i style="--h:23%"></i><i style="--h:61%"></i><i style="--h:70%"></i><i style="--h:75%"></i><i style="--h:53%"></i><i style="--h:47%"></i><i style="--h:74%"></i><i style="--h:86%"></i><i style="--h:34%"></i><i style="--h:38%"></i><i style="--h:28%"></i><i style="--h:71%"></i><i style="--h:100%"></i><i style="--h:49%"></i><i style="--h:86%"></i><i style="--h:80%"></i><i style="--h:87%"></i><i style="--h:95%"></i><i style="--h:54%"></i></div>
+      </div>
+      <div class="widget glass reveal">
+        <div class="widget-head"><span>EN COURS</span><i data-lucide="ellipsis"></i></div>
+        <div class="widget-num" data-count="2">00</div>
+        <svg class="spark-line" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 22 L10 20 L18 24 L26 14 L34 18 L42 8 L50 16 L58 12 L66 20 L74 6 L82 15 L90 11 L98 19 L106 9 L120 13"/></svg>
+      </div>
+      <div class="widget glass reveal">
+        <div class="widget-head"><span>COTONOU</span><span class="status-dot ok"></span></div>
+        <div class="widget-num small" id="clock">--:--</div>
+        <p class="widget-foot">Disponible pour missions</p>
+      </div>
+    </aside>
+
+    <a href="#stack" class="scroll-hint" aria-label="Défiler"><i data-lucide="mouse"></i></a>
+  </section>
+
+  <!-- ===================== STACK ===================== -->
+  <section class="section" id="stack">
+    <div class="section-head">
+      <div>
+        <p class="kicker">02 / STACK TECHNIQUE</p>
+        <h2 class="h2 reveal">UN DÉVELOPPEUR. CHAQUE ÉCRAN.</h2>
+      </div>
+      <p class="section-aside reveal">Du serveur PHP au mobile Flutter — une seule personne pour tout ton produit.</p>
+    </div>
+
+    <div class="grid-net reveal">
+      <div class="cell img"><img src="assets/img/projects/consilium.png" alt="" loading="lazy"></div>
+      <div class="cell plus"></div>
+              <div class="cell skill" tabindex="0">
+          <img src="https://cdn.simpleicons.org/php/ffffff" alt="" class="skill-ico" loading="lazy">
+          <span class="skill-name">PHP</span>
+          <div class="skill-meta"><p>Back-end, API, authentification, tableaux de bord</p><div class="meter"><i style="--v:92%"></i></div></div>
+        </div>
+              <div class="cell skill" tabindex="0">
+          <img src="https://cdn.simpleicons.org/javascript/ffffff" alt="" class="skill-ico" loading="lazy">
+          <span class="skill-name">JavaScript</span>
+          <div class="skill-meta"><p>Interfaces dynamiques, animations, Fetch / AJAX</p><div class="meter"><i style="--v:88%"></i></div></div>
+        </div>
+            <div class="cell plus"></div>
+      <div class="cell plus"></div>
+              <div class="cell skill" tabindex="0">
+          <img src="https://cdn.simpleicons.org/vuedotjs/ffffff" alt="" class="skill-ico" loading="lazy">
+          <span class="skill-name">Vue.js</span>
+          <div class="skill-meta"><p>SPA réactives, composants, state management</p><div class="meter"><i style="--v:80%"></i></div></div>
+        </div>
+        <div class="cell plus"></div>              <div class="cell skill" tabindex="0">
+          <img src="https://cdn.simpleicons.org/flutter/ffffff" alt="" class="skill-ico" loading="lazy">
+          <span class="skill-name">Flutter</span>
+          <div class="skill-meta"><p>Applications mobiles Android &amp; iOS</p><div class="meter"><i style="--v:78%"></i></div></div>
+        </div>
+                    <div class="cell img red"><img src="assets/img/projects/numa.png" alt="" loading="lazy"></div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+                  <span>PHP</span><i>✳</i>
+                  <span>JavaScript</span><i>✳</i>
+                  <span>Vue.js</span><i>✳</i>
+                  <span>Flutter</span><i>✳</i>
+                  <span>Dart</span><i>✳</i>
+                  <span>MySQL</span><i>✳</i>
+                  <span>HTML5</span><i>✳</i>
+                  <span>CSS3</span><i>✳</i>
+                  <span>Git</span><i>✳</i>
+                  <span>REST API</span><i>✳</i>
+                  <span>PHP</span><i>✳</i>
+                  <span>JavaScript</span><i>✳</i>
+                  <span>Vue.js</span><i>✳</i>
+                  <span>Flutter</span><i>✳</i>
+                  <span>Dart</span><i>✳</i>
+                  <span>MySQL</span><i>✳</i>
+                  <span>HTML5</span><i>✳</i>
+                  <span>CSS3</span><i>✳</i>
+                  <span>Git</span><i>✳</i>
+                  <span>REST API</span><i>✳</i>
+              </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJETS ===================== -->
+  <section class="section" id="projets">
+    <div class="section-head">
+      <div>
+        <p class="kicker">03 / PROJETS RÉALISÉS</p>
+        <h2 class="h2 reveal">DU BESOIN AU PRODUIT.</h2>
+      </div>
+      <div class="filters reveal" role="tablist">
+        <button class="active" data-filter="all">Tous</button>
+        <button data-filter="web">Sites web</button>
+        <button data-filter="app">Applications</button>
+      </div>
+    </div>
+
+    <div class="projects">
+              <a href="projet-consilium.html" class="project glass spotlight tilt reveal" data-cat="web">
+          <span class="beam" aria-hidden="true"></span>
+          <div class="project-shot"><img src="assets/img/projects/consilium.png" alt="Capture — Consilium — Étude notariale" loading="lazy"></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="mono">01 / SITE VITRINE</span>
+              <span class="mono">2026</span>
+            </div>
+            <h3>Consilium — Étude notariale</h3>
+            <p>Site de présentation d’un cabinet notarial à Cotonou &amp; Adjohoun : services, équipe, législation et prise de rendez-vous.</p>
+            <div class="project-foot">
+              <div class="tags"><span>PHP</span><span>JavaScript</span><span>CSS3</span></div>
+              <span class="round-btn"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+          </div>
+        </a>
+              <a href="projet-rdv-notaire.html" class="project glass spotlight tilt reveal" data-cat="app">
+          <span class="beam" aria-hidden="true"></span>
+          <div class="project-shot"><img src="assets/img/projects/rdv-notaire.png" alt="Capture — Planning &amp; Rendez-vous notarial" loading="lazy"></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="mono">02 / APPLICATION DE GESTION</span>
+              <span class="mono">2026</span>
+            </div>
+            <h3>Planning &amp; Rendez-vous notarial</h3>
+            <p>Back-office de gestion des rendez-vous : planning hebdomadaire, liste des RDV, horaires du cabinet et envoi de courriels.</p>
+            <div class="project-foot">
+              <div class="tags"><span>PHP</span><span>JavaScript</span><span>MySQL</span></div>
+              <span class="round-btn"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+          </div>
+        </a>
+              <a href="projet-janice-immobilier.html" class="project glass spotlight tilt reveal" data-cat="web">
+          <span class="beam" aria-hidden="true"></span>
+          <div class="project-shot"><img src="assets/img/projects/janice.png" alt="Capture — Groupe Janice Internationale" loading="lazy"></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="mono">03 / PLATEFORME IMMOBILIÈRE</span>
+              <span class="mono">2026</span>
+            </div>
+            <h3>Groupe Janice Internationale</h3>
+            <p>Plateforme de vente, location et achat de biens immobiliers et terrains avec moteur de recherche par localisation, type et budget.</p>
+            <div class="project-foot">
+              <div class="tags"><span>PHP</span><span>JavaScript</span><span>MySQL</span></div>
+              <span class="round-btn"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+          </div>
+        </a>
+              <a href="projet-numa-boutique.html" class="project glass spotlight tilt reveal" data-cat="app">
+          <span class="beam" aria-hidden="true"></span>
+          <div class="project-shot"><img src="assets/img/projects/numa.png" alt="Capture — NUMA — Gestion de boutique" loading="lazy"></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="mono">04 / APPLICATION DE GESTION</span>
+              <span class="mono">2026</span>
+            </div>
+            <h3>NUMA — Gestion de boutique</h3>
+            <p>Caisse &amp; gestion de stock : ventes, reçus, restes à régler, alertes de rupture et suivi des dépenses internes.</p>
+            <div class="project-foot">
+              <div class="tags"><span>PHP</span><span>JavaScript</span><span>MySQL</span></div>
+              <span class="round-btn"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+          </div>
+        </a>
+          </div>
+
+        <div class="wip">
+      <p class="kicker reveal"><span class="pulse red"></span> EN COURS DE RÉALISATION</p>
+      <div class="wip-grid">
+                  <div class="wip-card glass spotlight reveal">
+            <div class="project-top"><span class="mono">Flutter · Dart</span><span class="mono accent">60%</span></div>
+            <h3>Application mobile</h3>
+            <p>Décris ici ton projet mobile en cours.</p>
+            <div class="meter big"><i style="--v:60%"></i></div>
+          </div>
+                  <div class="wip-card glass spotlight reveal">
+            <div class="project-top"><span class="mono">Vue.js · PHP API</span><span class="mono accent">35%</span></div>
+            <h3>Plateforme web</h3>
+            <p>Décris ici ton projet web en cours.</p>
+            <div class="meter big"><i style="--v:35%"></i></div>
+          </div>
+              </div>
+    </div>
+      </section>
+
+  <!-- ===================== MÉTHODE + CTA ===================== -->
+  <section class="section process-wrap" id="process">
+    <canvas id="silk" class="silk" aria-hidden="true"></canvas>
+    <div class="section-head">
+      <div>
+        <p class="kicker">04 / MÉTHODE</p>
+        <h2 class="h2 reveal">DE L’IDÉE AU CODE.</h2>
+      </div>
+    </div>
+    <div class="process">
+              <div class="step glass spotlight reveal">
+          <span class="mono">01</span>
+          <div class="step-ico"><i data-lucide="scan-search"></i></div>
+          <h3>ANALYSER</h3>
+          <p>Comprendre ton métier, tes clients et tes objectifs avant d’écrire une ligne.</p>
+          <span class="round-btn"><i data-lucide="arrow-right"></i></span>
+        </div>
+              <div class="step glass spotlight reveal">
+          <span class="mono">02</span>
+          <div class="step-ico"><i data-lucide="pen-tool"></i></div>
+          <h3>CONCEVOIR</h3>
+          <p>Maquettes, architecture et base de données pensées pour durer.</p>
+          <span class="round-btn"><i data-lucide="arrow-right"></i></span>
+        </div>
+              <div class="step glass spotlight reveal">
+          <span class="mono">03</span>
+          <div class="step-ico"><i data-lucide="rocket"></i></div>
+          <h3>LIVRER</h3>
+          <p>Code propre, rapide, testé — puis accompagnement après la mise en ligne.</p>
+          <span class="round-btn"><i data-lucide="arrow-right"></i></span>
+        </div>
+          </div>
+
+    <div class="cta reveal">
+      <h2 class="h2">CONSTRUISONS UN WEB<br>PLUS RÉACTIF.</h2>
+      <a href="#contact" class="btn btn-red shimmer magnetic">Démarrer un projet <i data-lucide="chevron-right"></i></a>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <div>
+        <p class="kicker">05 / CONTACT</p>
+        <h2 class="h2 reveal">PARLONS DE TON PROJET.</h2>
+      </div>
+    </div>
+
+    <p class="lead contact-lead reveal">Site vitrine, plateforme de gestion, application mobile&nbsp;? Écris-moi directement — je réponds vite.</p>
+
+    <div class="contact-cards">
+      <a href="https://wa.me/229015759726?text=Bonjour%20ASXEL%2C%20j%E2%80%99ai%20vu%20ton%20portfolio%20et%20j%E2%80%99aimerais%20discuter%20d%E2%80%99un%20projet." target="_blank" rel="noopener" class="contact-card wa glass spotlight tilt reveal">
+        <span class="beam" aria-hidden="true"></span>
+        <span class="contact-ico float-y">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.23-.36a9.39 9.39 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42a9.36 9.36 0 0 1 6.66 2.76 9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.42 9.42m8.02-17.44A11.27 11.27 0 0 0 12.05.75C5.8.75.7 5.84.7 12.1c0 2 .52 3.95 1.52 5.67L.6 23.25l5.61-1.47a11.33 11.33 0 0 0 5.83 1.6h.01c6.25 0 11.35-5.1 11.35-11.36 0-3.03-1.18-5.88-3.33-8.02"/></svg>
+        </span>
+        <span class="mono">WHATSAPP · RÉPONSE RAPIDE</span>
+        <span class="contact-value">01 57 59 72 6</span>
+        <span class="contact-go">Discuter sur WhatsApp <span class="round-btn"><i data-lucide="arrow-up-right"></i></span></span>
+      </a>
+
+      <a href="mailto:asxeldopollo926@gmail.com?subject=Projet%20%E2%80%94%20via%20ton%20portfolio" class="contact-card mail glass spotlight tilt reveal">
+        <span class="beam" aria-hidden="true"></span>
+        <span class="contact-ico float-y" style="animation-delay:-1.5s"><i data-lucide="mail"></i></span>
+        <span class="mono">EMAIL</span>
+        <span class="contact-value">asxeldopollo926@gmail.com</span>
+        <span class="contact-go">Envoyer un email <span class="round-btn"><i data-lucide="arrow-up-right"></i></span></span>
+      </a>
+    </div>
+
+    <p class="contact-loc mono reveal"><i data-lucide="map-pin"></i> Cotonou, Bénin — disponible à distance partout</p>
+  </section>
+</main>
+  <footer class="footer">
+    <a href="index.html#top" class="nav-brand">ASXEL <span>DEV</span></a>
+    <nav>
+      <a href="index.html#projets">Projets</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="https://wa.me/229015759726?text=Bonjour%20ASXEL%2C%20j%E2%80%99ai%20vu%20ton%20portfolio%20et%20j%E2%80%99aimerais%20discuter%20d%E2%80%99un%20projet." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:asxeldopollo926@gmail.com">Email</a>
+    </nav>
+    <span class="mono">© 2026 Dopollo Asxel</span>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+  <script src="assets/js/main.js?v=4"></script>
+</body>
+</html>
